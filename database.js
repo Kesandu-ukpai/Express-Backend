@@ -4,15 +4,16 @@ const db = new sqlite3.Database('social.db');
 
 db.run(`
     CREATE TABLE IF NOT EXISTS user(
-    id INTEGER PRIMARY KEY AUTOINCREMENTAL,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     email TEXT NOT NULL,
     username TEXT NOT NULL,
-    password EXT NOT NULL,
+    password TEXT NOT NULL,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     );
+    `)
 
-    CREATE TABLE IF NOT EXIST post(
-    id INTEGER PRIMARY KEY AUTOINCREMENTAL,
+db.run(` CREATE TABLE IF NOT EXISTS post(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL,
     content TEXT NOT NULL,
     media_url TEXT,
@@ -20,8 +21,6 @@ db.run(`
     FOREIGN KEY (user_id) REFERENCES user(id)
     );
     `)
-
-
 // db.run(`
 //   CREATE TABLE IF NOT EXISTS todos (
 //     id INTEGER PRIMARY KEY AUTOINCREMENT,
